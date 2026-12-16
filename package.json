@@ -1,0 +1,22 @@
+{
+  "name": "locallift",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-client.mjs",
+    "dev": "node scripts/sync-client.mjs && npm --workspace=frontend run dev",
+    "build": "node scripts/sync-client.mjs && npm --workspace=frontend run build",
+    "typecheck": "npm --workspace=backend run typecheck && npm --workspace=frontend run typecheck",
+    "lint": "npm --workspace=frontend run lint",
+    "test": "npm --workspace=backend run test && npm --workspace=frontend run test",
+    "slop-lint": "node scripts/slop-lint.mjs",
+    "check": "node scripts/sync-client.mjs && npm run typecheck && npm run lint && npm run test && npm run slop-lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

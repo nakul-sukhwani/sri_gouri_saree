@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env*.local
+!.env.example
+frontend/.next/
+frontend/.open-next/
+frontend/out/
+frontend/public/
+backend/dist/
+backend/src/config/active-client.generated.ts
+.wrangler/
+*.tsbuildinfo
+.DS_Store
