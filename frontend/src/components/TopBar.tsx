@@ -8,8 +8,11 @@ export function TopBar({ config }: { config: PublicSiteConfig }) {
 
   return (
     <div
-      className="w-full text-xs text-neutral-200"
-      style={{ backgroundColor: "var(--color-dark-surface)" }}
+      className="w-full border-b text-xs text-neutral-100"
+      style={{
+        backgroundColor: "var(--color-dark-surface)",
+        borderColor: "color-mix(in srgb, var(--color-highlight) 35%, transparent)",
+      }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6">
         <p className="flex items-center gap-1.5 truncate">

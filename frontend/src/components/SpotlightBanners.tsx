@@ -40,7 +40,7 @@ export function SpotlightBanners({ config }: { config: PublicSiteConfig }) {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(15,26,17,0.92) 0%, rgba(15,26,17,0.68) 48%, rgba(15,26,17,0.18) 100%)",
+                  "linear-gradient(90deg, color-mix(in srgb, var(--color-dark-surface) 92%, transparent) 0%, color-mix(in srgb, var(--color-dark-surface) 68%, transparent) 48%, color-mix(in srgb, var(--color-dark-surface) 18%, transparent) 100%)",
               }}
             />
             <div className="relative z-10 max-w-xs">

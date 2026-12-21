@@ -2,24 +2,24 @@ import type { SiteConfig } from "../../backend/src/config/site.schema";
 
 const demoRetailConfig: SiteConfig = {
   niche: "retail",
-  name: "Matangi Collections",
-  domain: "https://matangicollections.example.com",
-  tagline: "Dress Beautiful. Feel Special.",
+  name: "Sri Gouri Saree",
+  domain: "https://srigourisaree.example.com",
+  tagline: "श्री गौरी साड़ी · Timeless Banarasi & Bridal Weaves",
   description:
-    "Explore handcrafted Banarasi sarees, designer ethnic suits, and festive kurtis in Johari Bazaar, Jaipur with in-store styling.",
+    "Explore handcrafted Banarasi sarees, designer ethnic suits, and festive kurtis at Sri Gouri Saree in Johari Bazaar, Jaipur with in-store styling.",
   priceRange: "₹₹",
   theme: {
-    primary: "#0F1A11",
-    accent: "#C2185B",
-    surface: "#FAF7F2",
-    surfaceTint: "#F7EFEA",
-    darkSurface: "#0F1A11",
-    highlight: "#8CC63F",
+    primary: "#4A0810",
+    accent: "#8E1019",
+    surface: "#FBF6EC",
+    surfaceTint: "#F3E7D3",
+    darkSurface: "#4A0810",
+    highlight: "#D9A74A",
     fontHeading: "playfair",
     heroVariant: "split",
   },
   assets: {
-    logo: "/logo.svg",
+    logo: "/logo.webp",
     heroImage: "/hero.webp",
     ogImage: "/hero.webp",
     gallery: [
@@ -76,7 +76,7 @@ const demoRetailConfig: SiteConfig = {
   about: {
     headline: "Three Generations of Handpicked Ethnic Craft in Jaipur",
     story:
-      "Located in the heart of Johari Bazaar, Matangi Collections curates authentic Banarasi sarees, handloom silk weaves, Chikankari suits, and festive kurtis. Every piece is inspected in-person for fabric fall, zari purity, and comfort, paired with dedicated in-store fitting and personal styling.",
+      "Located in the heart of Johari Bazaar, Sri Gouri Saree curates authentic Banarasi sarees, handloom silk weaves, Chikankari suits, and festive kurtis. Every piece is inspected in-person for fabric fall, zari purity, and comfort, paired with dedicated in-store fitting and personal styling.",
     highlights: [
       "Curated Handloom Quality",
       "Personal In-Store Styling",
@@ -93,8 +93,8 @@ const demoRetailConfig: SiteConfig = {
     },
   ],
   contact: {
-    phone: "+919876543210",
-    whatsapp: "919876543210",
+    phone: "+919026961745",
+    whatsapp: "919026961745",
     email: "owner-private@example.com",
   },
   location: {
@@ -119,8 +119,8 @@ const demoRetailConfig: SiteConfig = {
   ],
   specialHours: [{ date: "2026-11-08", note: "Diwali Evening Hours" }],
   social: {
-    instagram: "https://instagram.com/matangicollections.demo",
-    facebook: "https://facebook.com/matangicollections.demo",
+    instagram: "https://instagram.com/srigourisaree.demo",
+    facebook: "https://facebook.com/srigourisaree.demo",
   },
   offers: [
     {
