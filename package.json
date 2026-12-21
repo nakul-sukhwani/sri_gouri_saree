@@ -7,8 +7,8 @@
   ],
   "scripts": {
     "sync": "node scripts/sync-client.mjs",
-    "dev": "node scripts/sync-client.mjs && npm --workspace=frontend run dev",
-    "build": "node scripts/sync-client.mjs && npm --workspace=frontend run build",
+    "dev": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
     "typecheck": "npm --workspace=backend run typecheck && npm --workspace=frontend run typecheck",
     "lint": "npm --workspace=frontend run lint",
     "test": "npm --workspace=backend run test && npm --workspace=frontend run test",
