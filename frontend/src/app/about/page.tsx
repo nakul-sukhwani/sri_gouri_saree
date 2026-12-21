@@ -1,5 +1,6 @@
 import { getPublicConfig } from "@locallift/backend";
 import type { Metadata } from "next";
+import { AtelierSection } from "@/components/AtelierSection";
 import { JsonLd } from "@/components/JsonLd";
 import { TrustStrip } from "@/components/TrustStrip";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld";
@@ -23,39 +24,66 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section className="mx-auto max-w-4xl px-4 py-10">
+      <section className="mx-auto max-w-5xl px-4 pt-14 pb-6 sm:px-8">
         <div className="hero-reveal">
-          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--color-accent)" }}>
+          <p
+            className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+            style={{ color: "var(--color-bronze)" }}
+          >
             Our Story
           </p>
-          <h1 className="mt-1 font-heading text-3xl font-bold text-neutral-900 sm:text-4xl">
-            {config.about?.headline ?? `About ${config.name}`}
+          <h1
+            className="mt-2 font-heading text-4xl font-normal tracking-tight sm:text-5xl"
+            style={{ color: "var(--color-primary)" }}
+          >
+            About {config.name}
           </h1>
-          <p className="mt-4 leading-relaxed text-neutral-700">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--color-ink-body)" }}>
             {config.about?.story ?? config.description}
           </p>
         </div>
+      </section>
 
-        {config.testimonials.length > 0 && (
-          <div className="mt-10 space-y-4">
-            <h2 className="scroll-reveal font-heading text-2xl font-bold text-neutral-900">What Local Customers Say</h2>
-            <div className="stagger-grid grid gap-4 md:grid-cols-2">
+      <AtelierSection config={config} />
+
+      {config.testimonials.length > 0 && (
+        <section
+          className="border-t"
+          style={{
+            backgroundColor: "var(--color-surface-tint)",
+            borderColor: "color-mix(in srgb, var(--color-ink-body) 10%, transparent)",
+          }}
+        >
+          <div className="mx-auto max-w-5xl px-4 py-14 sm:px-8">
+            <h2
+              className="scroll-reveal font-heading text-3xl font-normal"
+              style={{ color: "var(--color-primary)" }}
+            >
+              What Local Patrons Say
+            </h2>
+            <div className="stagger-grid mt-6 grid gap-5 md:grid-cols-2">
               {config.testimonials.map((t) => (
                 <blockquote
                   key={t.author + t.text.slice(0, 12)}
-                  className="rounded-2xl border border-neutral-200 p-5"
-                  style={{ backgroundColor: "var(--color-surface-tint)" }}
+                  className="rounded-xl border p-6"
+                  style={{
+                    backgroundColor: "var(--color-card)",
+                    borderColor: "color-mix(in srgb, var(--color-ink-body) 12%, transparent)",
+                  }}
                 >
-                  <p className="text-sm leading-relaxed text-neutral-800">&ldquo;{t.text}&rdquo;</p>
-                  <footer className="mt-3 text-xs font-semibold text-neutral-900">
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--color-ink-body)" }}>
+                    &ldquo;{t.text}&rdquo;
+                  </p>
+                  <footer className="mt-4 text-xs font-semibold" style={{ color: "var(--color-primary)" }}>
                     — {t.author} ({t.source})
                   </footer>
                 </blockquote>
               ))}
             </div>
           </div>
-        )}
-      </section>
+        </section>
+      )}
+
       <TrustStrip config={config} />
     </>
   );

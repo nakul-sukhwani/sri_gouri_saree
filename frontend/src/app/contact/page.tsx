@@ -28,36 +28,55 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="hero-reveal">
-          <h1 className="font-heading text-3xl font-bold text-neutral-900 sm:text-4xl">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
+        <div className="hero-reveal max-w-2xl">
+          <p
+            className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+            style={{ color: "var(--color-bronze)" }}
+          >
+            Appointments &amp; Directions
+          </p>
+          <h1
+            className="mt-2 font-heading text-4xl font-normal tracking-tight sm:text-5xl"
+            style={{ color: "var(--color-primary)" }}
+          >
             Visit {config.name}
           </h1>
-          <p className="mt-2 text-neutral-700">
+          <p className="mt-3 text-sm sm:text-base" style={{ color: "var(--color-ink-body)" }}>
             {config.location.street}, {config.location.locality}, {config.location.city}
           </p>
         </div>
 
-        <div className="stagger-grid mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="stagger-grid mt-10 grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
-            <div className="rounded-2xl border border-neutral-200 bg-white p-6 space-y-4">
+            <div
+              className="space-y-5 rounded-xl border p-6 sm:p-7"
+              style={{
+                backgroundColor: "var(--color-card)",
+                borderColor: "color-mix(in srgb, var(--color-ink-body) 12%, transparent)",
+              }}
+            >
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--color-accent)" }} aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-neutral-900">Address</p>
-                  <p className="text-sm text-neutral-700">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-bronze)" }}>
+                    Address
+                  </p>
+                  <p className="mt-1 text-sm" style={{ color: "var(--color-primary)" }}>
                     {config.location.street}, {config.location.locality}, {config.location.city}, {config.location.state} -{" "}
                     {config.location.pin}
                   </p>
                   {config.location.landmark && (
-                    <p className="mt-0.5 text-xs text-neutral-500">Landmark: {config.location.landmark}</p>
+                    <p className="mt-0.5 text-xs" style={{ color: "var(--color-ink-body)" }}>
+                      Landmark: {config.location.landmark}
+                    </p>
                   )}
                   <a
                     href={config.location.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-umami-event="click_directions"
-                    className="mt-2 inline-block text-sm font-semibold underline"
+                    className="mt-2 inline-block text-xs font-semibold underline underline-offset-2"
                     style={{ color: "var(--color-accent)" }}
                   >
                     Get Directions on Google Maps
@@ -68,8 +87,10 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--color-accent)" }} aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-neutral-900">Opening Hours</p>
-                  <ul className="mt-1 space-y-1 text-sm text-neutral-700">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-bronze)" }}>
+                    Opening Hours
+                  </p>
+                  <ul className="mt-1 space-y-1 text-sm" style={{ color: "var(--color-primary)" }}>
                     {config.hours.map((slot, i) => (
                       <li key={i}>
                         {slot.days.join(", ")}: {slot.opens} – {slot.closes}
@@ -83,7 +104,11 @@ export default function ContactPage() {
                 <a
                   href={`tel:${config.contact.phone}`}
                   data-umami-event="click_call"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-neutral-300 px-5 text-sm font-semibold text-neutral-900"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 text-xs font-semibold transition-colors hover:bg-black/5"
+                  style={{
+                    borderColor: "color-mix(in srgb, var(--color-ink-body) 30%, transparent)",
+                    color: "var(--color-primary)",
+                  }}
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{config.contact.phone}</span>
@@ -93,7 +118,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-umami-event="click_whatsapp"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
                   style={{ backgroundColor: "var(--color-accent)" }}
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -102,13 +127,19 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="scroll-reveal overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+            <div
+              className="scroll-reveal overflow-hidden rounded-xl border p-2"
+              style={{
+                backgroundColor: "var(--color-card)",
+                borderColor: "color-mix(in srgb, var(--color-ink-body) 12%, transparent)",
+              }}
+            >
               <iframe
                 src={config.location.mapsEmbedUrl}
                 title={`Map location for ${config.name}`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-72 w-full border-0"
+                className="h-72 w-full rounded-lg border-0"
               />
             </div>
           </div>

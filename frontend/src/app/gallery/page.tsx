@@ -1,5 +1,6 @@
 import { getPublicConfig } from "@locallift/backend";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { GalleryClient } from "@/components/GalleryClient";
 import { JsonLd } from "@/components/JsonLd";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld";
@@ -24,20 +25,28 @@ export default function GalleryPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="hero-reveal mb-8 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--color-accent)" }}>
-            Photo Showcase
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
+        <div className="hero-reveal mb-10 max-w-2xl">
+          <p
+            className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+            style={{ color: "var(--color-bronze)" }}
+          >
+            The Curated Lookbook
           </p>
-          <h1 className="mt-1 font-heading text-3xl font-bold text-neutral-900 sm:text-4xl">
+          <h1
+            className="mt-2 font-heading text-4xl font-normal tracking-tight sm:text-5xl"
+            style={{ color: "var(--color-primary)" }}
+          >
             {config.name} Gallery
           </h1>
-          <p className="mt-2 text-neutral-700">
-            Explore our latest in-store arrivals and real photography. Tap any photo to enquire directly on WhatsApp.
+          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: "var(--color-ink-body)" }}>
+            Explore our latest in-store arrivals and real photography. Tap any piece to view details or enquire directly on WhatsApp.
           </p>
         </div>
 
-        <GalleryClient config={config} />
+        <Suspense fallback={<p className="text-sm" style={{ color: "var(--color-ink-body)" }}>Loading gallery...</p>}>
+          <GalleryClient config={config} />
+        </Suspense>
       </section>
     </>
   );

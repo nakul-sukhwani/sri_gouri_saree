@@ -1,13 +1,9 @@
 import { getPublicConfig } from "@locallift/backend";
 import type { Metadata } from "next";
-import { GalleryShowcase } from "@/components/GalleryShowcase";
+import { AtelierSection } from "@/components/AtelierSection";
 import { HeroBanner } from "@/components/HeroBanner";
-import { HighlightStrip } from "@/components/HighlightStrip";
 import { JsonLd } from "@/components/JsonLd";
-import { SpotlightBanners } from "@/components/SpotlightBanners";
-import { TestimonialAndEnquiry } from "@/components/TestimonialAndEnquiry";
-import { TrendingCategories } from "@/components/TrendingCategories";
-import { TrustStrip } from "@/components/TrustStrip";
+import { SignatureCollections } from "@/components/SignatureCollections";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
 
@@ -27,12 +23,8 @@ export default function HomePage() {
     <>
       <JsonLd data={jsonLd} />
       <HeroBanner config={config} />
-      <HighlightStrip config={config} />
-      <GalleryShowcase config={config} />
-      <SpotlightBanners config={config} />
-      <TrustStrip config={config} />
-      <TrendingCategories config={config} />
-      <TestimonialAndEnquiry config={config} />
+      <SignatureCollections config={config} />
+      <AtelierSection config={config} />
     </>
   );
 }

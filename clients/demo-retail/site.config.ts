@@ -9,19 +9,19 @@ const demoRetailConfig: SiteConfig = {
     "Explore handcrafted Banarasi sarees, designer ethnic suits, and festive kurtis at Sri Gouri Saree in Johari Bazaar, Jaipur with in-store styling.",
   priceRange: "₹₹",
   theme: {
-    primary: "#4A0810",
-    accent: "#8E1019",
-    surface: "#FBF6EC",
-    surfaceTint: "#F3E7D3",
-    darkSurface: "#4A0810",
-    highlight: "#D9A74A",
+    primary: "#1E1B1C",
+    accent: "#7E2419",
+    surface: "#E4CCCC",
+    surfaceTint: "#DDC0BB",
+    darkSurface: "#1E1B1C",
+    highlight: "#C89D46",
     fontHeading: "playfair",
     heroVariant: "split",
   },
   assets: {
     logo: "/logo.webp",
-    heroImage: "/hero.webp",
-    ogImage: "/hero.webp",
+    heroImage: "/gallery/bridal-couture.webp",
+    ogImage: "/gallery/bridal-couture.webp",
     gallery: [
       {
         src: "/gallery/suit-emerald.webp",
@@ -48,12 +48,20 @@ const demoRetailConfig: SiteConfig = {
         featured: true,
       },
       {
+        src: "/gallery/bridal-couture.webp",
+        alt: "Crimson bridal silk lehenga-saree with antique gold zardozi embroidery",
+        title: "Bridal Trousseau Couture",
+        category: "Exclusive Collection",
+        caption: "Handcrafted bridal zardozi drape — private appointments available",
+        featured: true,
+      },
+      {
         src: "/gallery/suit-noir.webp",
         alt: "Charcoal black mirror-work occasion suit",
         title: "Evening Occasion Suit",
         category: "Exclusive Collection",
         caption: "Tailored festive silhouette with sheer dupatta",
-        featured: true,
+        featured: false,
       },
       {
         src: "/gallery/saree-zari.webp",
@@ -74,7 +82,7 @@ const demoRetailConfig: SiteConfig = {
     ],
   },
   about: {
-    headline: "Three Generations of Handpicked Ethnic Craft in Jaipur",
+    headline: "Handcrafted Heritage in Johari Bazaar",
     story:
       "Located in the heart of Johari Bazaar, Sri Gouri Saree curates authentic Banarasi sarees, handloom silk weaves, Chikankari suits, and festive kurtis. Every piece is inspected in-person for fabric fall, zari purity, and comfort, paired with dedicated in-store fitting and personal styling.",
     highlights: [

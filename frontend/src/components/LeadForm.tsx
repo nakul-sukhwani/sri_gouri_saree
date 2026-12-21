@@ -51,18 +51,31 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
     }
   }
 
+  const cardStyle = {
+    backgroundColor: "var(--color-card)",
+    borderColor: "color-mix(in srgb, var(--color-ink-body) 12%, transparent)",
+  };
+
+  const inputStyle = {
+    backgroundColor: "var(--color-card-soft)",
+    borderColor: "color-mix(in srgb, var(--color-ink-body) 22%, transparent)",
+    color: "var(--color-primary)",
+  };
+
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-neutral-200 bg-white p-6">
-        <h3 className="font-heading text-xl font-bold text-neutral-900">Enquiry Sent</h3>
-        <p className="mt-2 text-sm text-neutral-700">
+      <div className="rounded-xl border p-7" style={cardStyle}>
+        <h3 className="font-heading text-2xl font-normal" style={{ color: "var(--color-primary)" }}>
+          Enquiry Sent
+        </h3>
+        <p className="mt-2 text-sm" style={{ color: "var(--color-ink-body)" }}>
           Thank you! {config.name} has received your message and will reach out shortly.
         </p>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-white"
+          className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
           style={{ backgroundColor: "var(--color-accent)" }}
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -73,8 +86,19 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-6">
-      <h2 className="font-heading text-xl font-bold text-neutral-900">Send an Enquiry</h2>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border p-6 sm:p-7" style={cardStyle}>
+      <div>
+        <p
+          className="text-[11px] font-semibold uppercase tracking-[0.18em]"
+          style={{ color: "var(--color-bronze)" }}
+        >
+          Private Styling &amp; Enquiries
+        </p>
+        <h2 className="mt-1 font-heading text-2xl font-normal" style={{ color: "var(--color-primary)" }}>
+          Book a Store Visit
+        </h2>
+      </div>
+
       <input
         type="text"
         tabIndex={-1}
@@ -85,7 +109,7 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
         aria-hidden="true"
       />
       <div>
-        <label htmlFor="lead-name" className="block text-sm font-medium text-neutral-800">
+        <label htmlFor="lead-name" className="block text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-ink-body)" }}>
           Your Name
         </label>
         <input
@@ -95,11 +119,12 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
           minLength={2}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 min-h-[44px] w-full rounded-lg border border-neutral-300 px-3.5 text-base text-neutral-900"
+          className="mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 text-base"
+          style={inputStyle}
         />
       </div>
       <div>
-        <label htmlFor="lead-phone" className="block text-sm font-medium text-neutral-800">
+        <label htmlFor="lead-phone" className="block text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-ink-body)" }}>
           Phone / WhatsApp (10 digits)
         </label>
         <input
@@ -108,11 +133,12 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
           required
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="mt-1 min-h-[44px] w-full rounded-lg border border-neutral-300 px-3.5 text-base text-neutral-900"
+          className="mt-1.5 min-h-[44px] w-full rounded-lg border px-3.5 text-base"
+          style={inputStyle}
         />
       </div>
       <div>
-        <label htmlFor="lead-message" className="block text-sm font-medium text-neutral-800">
+        <label htmlFor="lead-message" className="block text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-ink-body)" }}>
           How can we help?
         </label>
         <textarea
@@ -122,10 +148,11 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
           minLength={3}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-neutral-300 p-3 text-base text-neutral-900"
+          className="mt-1.5 w-full rounded-lg border p-3 text-base"
+          style={inputStyle}
         />
       </div>
-      <label className="flex items-start gap-2.5 text-xs text-neutral-700">
+      <label className="flex items-start gap-2.5 text-xs" style={{ color: "var(--color-ink-body)" }}>
         <input
           type="checkbox"
           required
@@ -145,7 +172,7 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
       <TurnstileField onToken={handleToken} theme="light" />
 
       {status === "error" && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800" role="alert">
+        <div className="rounded-lg border border-red-300 bg-red-50/90 p-3 text-xs text-red-900" role="alert">
           <p>{errorMsg}</p>
           <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-semibold underline">
             Chat on WhatsApp instead
@@ -156,7 +183,7 @@ export function LeadForm({ config }: { config: PublicSiteConfig }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="min-h-[44px] w-full rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="min-h-[46px] w-full rounded-full text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:opacity-60"
         style={{ backgroundColor: "var(--color-accent)" }}
       >
         {status === "sending" ? "Sending..." : "Send Enquiry"}

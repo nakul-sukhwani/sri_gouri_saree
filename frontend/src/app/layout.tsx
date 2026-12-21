@@ -6,11 +6,15 @@ import type { CSSProperties, ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
-import { TopBar } from "@/components/TopBar";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" });
-const playfair = Playfair_Display({ subsets: ["latin"], display: "swap", variable: "--font-playfair" });
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-playfair",
+});
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-space" });
 const dmSans = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-dm" });
 
@@ -58,10 +62,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body style={themeStyle} className="min-h-screen antialiased">
         <div
           aria-hidden="true"
-          className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left"
+          className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left"
           style={{ backgroundColor: "var(--color-accent)" }}
         />
-        <TopBar config={config} />
         <Header config={config} />
         <main>{children}</main>
         <Footer config={config} />

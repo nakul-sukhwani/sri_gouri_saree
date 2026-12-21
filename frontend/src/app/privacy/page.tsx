@@ -14,18 +14,28 @@ export default function PrivacyPage() {
   const config = getPublicConfig();
 
   return (
-    <section className="hero-reveal mx-auto max-w-3xl space-y-4 px-4 py-10 text-neutral-700">
-      <h1 className="font-heading text-3xl font-bold text-neutral-900">Privacy Policy</h1>
+    <section
+      className="hero-reveal mx-auto max-w-3xl space-y-5 px-4 py-14 text-sm leading-relaxed sm:px-8 sm:text-base"
+      style={{ color: "var(--color-ink-body)" }}
+    >
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--color-bronze)" }}>
+          Legal Notice
+        </p>
+        <h1 className="mt-2 font-heading text-4xl font-normal" style={{ color: "var(--color-primary)" }}>
+          Privacy Policy
+        </h1>
+      </div>
       <p>
         {config.name} collects only your name, phone number, and enquiry message when you voluntarily submit our
-        contact or callback form with your consent.
+        contact or consultation form with your consent.
       </p>
       <p>
         Your information is used solely to respond to your enquiry or schedule an in-store visit. Phase 1 stores no
         visitor database on this website; enquiries are delivered directly to {config.name}.
       </p>
       <p>
-        Infrastructure & delivery providers used to operate this website safely include Cloudflare (hosting and bot
+        Infrastructure &amp; delivery providers used to operate this website safely include Cloudflare (hosting and bot
         protection), Upstash (rate limiting), Resend (enquiry email delivery), and privacy-friendly cookieless analytics
         (Umami).
       </p>
