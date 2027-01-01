@@ -9,9 +9,10 @@ export function AtelierSection({ config }: { config: PublicSiteConfig }) {
     ? `Open Daily, ${firstHours.opens} – ${firstHours.closes}`
     : "Visit us in-store";
   const imageSrc =
-    config.niche === "retail"
+    config.assets.atelierImage ??
+    (config.niche === "retail"
       ? "/atelier.webp"
-      : config.assets.gallery[0]?.src ?? config.assets.heroImage;
+      : config.assets.gallery[0]?.src ?? config.assets.heroImage);
 
   return (
     <section

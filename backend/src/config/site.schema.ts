@@ -73,6 +73,7 @@ const BaseConfig = z.object({
   name: z.string().min(2),
   domain: z.string().url(),
   tagline: z.string().max(80),
+  heroHeadline: z.string().min(5).max(80).optional(),
   description: z.string().min(50).max(155),
   priceRange: z.enum(["₹", "₹₹", "₹₹₹"]),
   theme: z.object({
@@ -88,6 +89,7 @@ const BaseConfig = z.object({
   assets: z.object({
     logo: assetPath,
     heroImage: assetPath,
+    atelierImage: assetPath.optional(),
     ogImage: assetPath.optional(),
     gallery: z.array(GalleryImage).default([]),
   }),

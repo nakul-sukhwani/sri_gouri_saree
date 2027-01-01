@@ -45,6 +45,28 @@
   animation: hero-reveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes crest-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-crest-reveal {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-crest-reveal {
+    animation: crest-settle 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 @keyframes scroll-progress-grow {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }

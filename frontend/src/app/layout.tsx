@@ -1,5 +1,6 @@
 import { getPublicConfig } from "@locallift/backend";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { DM_Sans, Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import type { CSSProperties, ReactNode } from "react";
@@ -66,6 +67,30 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           style={{ backgroundColor: "var(--color-accent)" }}
         />
         <Header config={config} />
+        {/* Creative dual-crest stationery watermark across every page */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-20 overflow-hidden select-none mix-blend-multiply"
+        >
+          <div
+            className="absolute -right-28 top-24 h-[380px] w-[380px] -rotate-[8deg] opacity-[0.06] sm:h-[460px] sm:w-[460px]"
+            style={{
+              maskImage: "radial-gradient(circle, black 38%, transparent 74%)",
+              WebkitMaskImage: "radial-gradient(circle, black 38%, transparent 74%)",
+            }}
+          >
+            <Image src={config.assets.logo} alt="" fill className="object-contain" />
+          </div>
+          <div
+            className="absolute -left-24 bottom-10 h-[280px] w-[280px] rotate-[10deg] opacity-[0.05] sm:h-[360px] sm:w-[360px]"
+            style={{
+              maskImage: "radial-gradient(circle, black 35%, transparent 74%)",
+              WebkitMaskImage: "radial-gradient(circle, black 35%, transparent 74%)",
+            }}
+          >
+            <Image src={config.assets.logo} alt="" fill className="object-contain" />
+          </div>
+        </div>
         <main>{children}</main>
         <Footer config={config} />
         <StickyMobileBar config={config} />

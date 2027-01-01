@@ -8,6 +8,7 @@ frontend/out/
 frontend/public/
 backend/dist/
 backend/src/config/active-client.generated.ts
+clients/*/data/
 .wrangler/
 *.tsbuildinfo
 .DS_Store

@@ -91,4 +91,21 @@ describe("handleLeadPost", () => {
     const body = (await res.json()) as { fallback?: string };
     expect(body.fallback).toBe("whatsapp");
   });
+
+  it("saves enquiry locally in non-production when email service is unconfigured", async () => {
+    const onEnquiry = vi.fn().mockResolvedValue(undefined);
+    const res = await handleLeadPost(
+      makeReq(validPayload, "http://localhost:3000"),
+      config,
+      { NEXT_PUBLIC_SITE_ENV: "preview" },
+      {
+        verifyTurnstile: async () => true,
+        checkRateLimit: async () => ({ allowed: true, failedOpen: false }),
+        sendEmail: async () => ({ ok: false, error: "Email service not configured" }),
+        onEnquiry,
+      }
+    );
+    expect(res.status).toBe(200);
+    expect(onEnquiry).toHaveBeenCalledTimes(1);
+  });
 });

@@ -5,6 +5,7 @@ import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { BrandMasthead } from "./BrandMasthead";
 
 export function Header({ config }: { config: PublicSiteConfig }) {
   const [open, setOpen] = useState(false);
@@ -32,39 +33,14 @@ export function Header({ config }: { config: PublicSiteConfig }) {
         borderColor: "color-mix(in srgb, var(--color-ink-body) 14%, transparent)",
       }}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
-        <Link
-          href="/"
-          className="font-heading text-xl font-normal tracking-tight sm:text-2xl focus-visible:outline-2 focus-visible:outline-offset-2"
-          style={{ color: "var(--color-primary)" }}
-        >
-          {config.name}
-        </Link>
+      <div className="mx-auto grid max-w-7xl grid-cols-[44px_1fr_44px] items-center gap-2 px-4 py-3 sm:px-8 md:grid-cols-3 md:gap-4 md:py-3.5">
+        <div aria-hidden="true" />
 
-        <nav className="hidden items-center gap-7 text-xs font-medium tracking-wide md:flex" aria-label="Main navigation">
-          {navLinks.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="relative py-1 transition-colors hover:text-[var(--color-accent)] focus-visible:outline-2"
-                style={{ color: active ? "var(--color-accent)" : "var(--color-ink-body)" }}
-              >
-                {link.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px]"
-                    style={{ backgroundColor: "var(--color-accent)" }}
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex justify-center">
+          <BrandMasthead name={config.name} tagline={config.tagline} />
+        </div>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center justify-end gap-2.5 md:flex">
           <a
             href={`tel:${config.contact.phone}`}
             data-umami-event="click_call"
@@ -95,7 +71,7 @@ export function Header({ config }: { config: PublicSiteConfig }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center justify-self-end rounded-lg border md:hidden"
           style={{
             borderColor: "color-mix(in srgb, var(--color-ink-body) 25%, transparent)",
             color: "var(--color-primary)",
@@ -104,6 +80,35 @@ export function Header({ config }: { config: PublicSiteConfig }) {
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
+
+      <nav
+        className="hidden border-t md:block"
+        aria-label="Main navigation"
+        style={{ borderColor: "color-mix(in srgb, var(--color-ink-body) 10%, transparent)" }}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 px-8 py-2 text-xs font-medium tracking-wide">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="relative py-1 transition-colors hover:text-[var(--color-accent)] focus-visible:outline-2"
+                style={{ color: active ? "var(--color-accent)" : "var(--color-ink-body)" }}
+              >
+                {link.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px]"
+                    style={{ backgroundColor: "var(--color-accent)" }}
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
 
       {open && (
         <nav

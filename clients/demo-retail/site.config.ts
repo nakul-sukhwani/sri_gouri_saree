@@ -4,9 +4,10 @@ const demoRetailConfig: SiteConfig = {
   niche: "retail",
   name: "Sri Gouri Saree",
   domain: "https://srigourisaree.example.com",
-  tagline: "श्री गौरी साड़ी · Timeless Banarasi & Bridal Weaves",
+  tagline: "श्री गौरी साड़ी · Threads of tradition, woven with love",
+  heroHeadline: "Sarees, Suits & Kurtis\nof Every Kind",
   description:
-    "Explore handcrafted Banarasi sarees, designer ethnic suits, and festive kurtis at Sri Gouri Saree in Johari Bazaar, Jaipur with in-store styling.",
+    "From everyday wear to festive and bridal collections, find all types of sarees, suits and kurtis at Sri Gouri Saree, Lucknow, with in-store styling.",
   priceRange: "₹₹",
   theme: {
     primary: "#1E1B1C",

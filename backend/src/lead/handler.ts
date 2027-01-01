@@ -12,6 +12,7 @@ export interface LeadHandlerDeps {
   verifyTurnstile?: typeof verifyTurnstile;
   checkRateLimit?: typeof checkLeadRateLimit;
   sendEmail?: typeof sendLeadEmail;
+  onEnquiry?: (lead: LeadInput) => Promise<void>;
 }
 
 const MAX_BODY_BYTES = 10 * 1024;
@@ -98,8 +99,21 @@ export async function handleLeadPost(
     return jsonResponse({ ok: false, error: "Too many enquiries. Please call or WhatsApp us directly." }, 429);
   }
 
+  let saved = false;
+  if (deps.onEnquiry) {
+    try {
+      await deps.onEnquiry(lead);
+      saved = true;
+    } catch (err) {
+      console.warn("Could not store enquiry locally:", err instanceof Error ? err.message : "unknown");
+    }
+  }
+
   const mail = await (deps.sendEmail ?? sendLeadEmail)(config, lead, env);
   if (!mail.ok) {
+    if (saved && env.NEXT_PUBLIC_SITE_ENV !== "production" && mail.error === "Email service not configured") {
+      return jsonResponse({ ok: true, savedLocally: true }, 200);
+    }
     return jsonResponse(
       { ok: false, fallback: "whatsapp", error: "Could not deliver email right now. Please WhatsApp or call us." },
       502

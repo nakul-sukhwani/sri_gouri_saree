@@ -8,7 +8,8 @@
     "./schema": "./src/config/site.schema.ts",
     "./loader": "./src/config/loader.ts",
     "./niches": "./src/niches/index.ts",
-    "./lead": "./src/lead/handler.ts"
+    "./lead": "./src/lead/handler.ts",
+    "./admin": "./src/admin/store.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

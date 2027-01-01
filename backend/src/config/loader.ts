@@ -11,10 +11,12 @@ export function parseSiteConfig(input: unknown): SiteConfig {
 }
 
 export function getServerConfig(): SiteConfig {
-  if (!cachedConfig) {
-    cachedConfig = parseSiteConfig(rawConfig);
+  if (process.env.NODE_ENV === "production" && cachedConfig) {
+    return cachedConfig;
   }
-  return cachedConfig;
+  const parsed = parseSiteConfig(rawConfig);
+  if (process.env.NODE_ENV === "production") cachedConfig = parsed;
+  return parsed;
 }
 
 export function stripServerSecrets(config: SiteConfig): PublicSiteConfig {
