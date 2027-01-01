@@ -17,7 +17,10 @@ export interface EnquiryRecord {
 }
 
 export const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 const SLUG_RE = /^[a-z0-9-]+$/;
+
+const MP4_BRANDS = new Set(["isom", "iso2", "iso4", "iso5", "iso6", "mp41", "mp42", "avc1", "M4V ", "qt  "]);
 
 const EXT_BY_TYPE: Record<string, string> = {
   png: ".png",
@@ -92,6 +95,74 @@ export function detectImageExtension(bytes: Uint8Array): string | null {
     }
   }
   return null;
+}
+
+export function detectVideoExtension(bytes: Uint8Array): string | null {
+  if (bytes.length < 12) return null;
+  if (bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) {
+    return ".webm";
+  }
+  const ftyp = String.fromCharCode(bytes[4], bytes[5], bytes[6], bytes[7]);
+  if (ftyp === "ftyp") {
+    const brand = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
+    if (MP4_BRANDS.has(brand)) return ".mp4";
+  }
+  return null;
+}
+
+export function saveShopVideo(
+  originalName: string,
+  bytes: Uint8Array,
+  slug?: string,
+  repoRoot = resolveRepoRoot()
+): { src: string; fileName: string; sizeBytes: number } {
+  if (bytes.byteLength === 0) throw new Error("Empty video file.");
+  if (bytes.byteLength > MAX_VIDEO_BYTES) throw new Error("Video must be 20 MB or smaller.");
+  const ext = detectVideoExtension(bytes);
+  if (!ext) throw new Error("Only MP4 or WebM videos are allowed.");
+
+  const fileName = `${sanitizeBaseName(originalName)}-${crypto.randomBytes(3).toString("hex")}${ext}`;
+  const clientDir = resolveClientDir(slug, repoRoot);
+  const dirs = [
+    path.join(clientDir, "public", "video"),
+    path.join(repoRoot, "frontend", "public", "video"),
+  ];
+  for (const dir of dirs) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, fileName), bytes);
+  }
+  return { src: `/video/${fileName}`, fileName, sizeBytes: bytes.byteLength };
+}
+
+export function deleteShopVideo(src: string, slug?: string, repoRoot = resolveRepoRoot()): boolean {
+  if (!src.startsWith("/video/")) throw new Error("Only /video/ files can be deleted.");
+  const fileName = path.basename(src);
+  if (fileName !== src.slice("/video/".length) || !/^[a-zA-Z0-9._-]+$/.test(fileName)) {
+    throw new Error("Invalid video filename.");
+  }
+  const clientDir = resolveClientDir(slug, repoRoot);
+  const targets = [
+    path.join(clientDir, "public", "video", fileName),
+    path.join(repoRoot, "frontend", "public", "video", fileName),
+  ];
+  let removed = false;
+  for (const filePath of targets) {
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+      removed = true;
+    }
+  }
+  return removed;
+}
+
+export function listPublicVideos(slug?: string, repoRoot = resolveRepoRoot()): string[] {
+  const videoRoot = path.join(resolveClientDir(slug, repoRoot), "public", "video");
+  if (!fs.existsSync(videoRoot)) return [];
+  return fs
+    .readdirSync(videoRoot)
+    .filter((name) => /\.(mp4|webm)$/i.test(name))
+    .sort()
+    .map((name) => `/video/${name}`);
 }
 
 function sanitizeBaseName(originalName: string): string {

@@ -2,6 +2,7 @@ import { getNichePreset, type PublicSiteConfig } from "@locallift/backend";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroVideoFrame } from "./HeroVideoFrame";
 
 export function HeroBanner({ config }: { config: PublicSiteConfig }) {
   const preset = getNichePreset(config.niche);
@@ -194,15 +195,23 @@ export function HeroBanner({ config }: { config: PublicSiteConfig }) {
               style={{ borderColor: "var(--color-highlight)" }}
             />
 
-            <div className="hero-media-parallax relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[var(--color-card)]">
-              <Image
-                src={config.assets.heroImage}
-                alt={`${config.name} in ${config.location.locality}, ${config.location.city}`}
-                fill
-                priority
-                className="object-cover object-top"
+            {config.assets.heroVideo || config.niche === "retail" ? (
+              <HeroVideoFrame
+                videoSrc={config.assets.heroVideo}
+                posterSrc={config.assets.heroImage}
+                businessName={config.name}
               />
-            </div>
+            ) : (
+              <div className="hero-media-parallax relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[var(--color-card)]">
+                <Image
+                  src={config.assets.heroImage}
+                  alt={`${config.name} in ${config.location.locality}, ${config.location.city}`}
+                  fill
+                  priority
+                  className="object-cover object-top"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

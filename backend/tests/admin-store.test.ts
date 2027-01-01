@@ -6,9 +6,12 @@ import {
   appendEnquiry,
   deleteEnquiry,
   deleteGalleryPhoto,
+  deleteShopVideo,
   detectImageExtension,
+  detectVideoExtension,
   listEnquiries,
   saveGalleryPhoto,
+  saveShopVideo,
   updateEnquiryStatus,
   writeClientConfig,
 } from "../src/admin/store";
@@ -98,5 +101,21 @@ describe("admin store", () => {
     const written = fs.readFileSync(path.join(root, "clients", "test-shop", "site.config.ts"), "utf8");
     expect(written).toContain("export default config;");
     expect(() => writeClientConfig({ ...valid, description: "Too short" }, "test-shop", root)).toThrow();
+  });
+
+  it("validates, saves, and deletes shop videos safely", () => {
+    const root = makeTempRepo();
+    const mp4 = new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d]);
+    const webm = new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0, 0, 0, 0, 0, 0, 0, 0]);
+    const avif = new Uint8Array([0, 0, 0, 0x1c, 0x66, 0x74, 0x79, 0x70, 0x61, 0x76, 0x69, 0x66]);
+    expect(detectVideoExtension(mp4)).toBe(".mp4");
+    expect(detectVideoExtension(webm)).toBe(".webm");
+    expect(detectVideoExtension(avif)).toBeNull();
+
+    const saved = saveShopVideo("Shop Tour.mp4", mp4, "test-shop", root);
+    expect(saved.src).toMatch(/^\/video\/shop-tour-[0-9a-f]{6}\.mp4$/);
+    expect(fs.existsSync(path.join(root, "clients", "test-shop", "public", saved.src))).toBe(true);
+    expect(fs.existsSync(path.join(root, "frontend", "public", saved.src))).toBe(true);
+    expect(deleteShopVideo(saved.src, "test-shop", root)).toBe(true);
   });
 });

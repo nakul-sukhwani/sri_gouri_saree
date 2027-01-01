@@ -1,7 +1,7 @@
 "use client";
 
 import type { SiteConfig } from "@locallift/backend";
-import { ImagePlus, Plus, Trash2 } from "lucide-react";
+import { ImagePlus, Plus, Trash2, Video } from "lucide-react";
 import Image from "next/image";
 import type { ChangeEvent } from "react";
 import { cardStyle, inputClass, inputStyle, labelClass, secondaryBtnClass, textareaClass } from "./styles";
@@ -9,12 +9,22 @@ import { cardStyle, inputClass, inputStyle, labelClass, secondaryBtnClass, texta
 interface HomeAboutTabProps {
   config: SiteConfig;
   images: string[];
+  videos: string[];
   uploading: boolean;
   onChange: (next: SiteConfig) => void;
   onUpload: (file: File) => Promise<string | null>;
+  onUploadVideo: (file: File) => Promise<string | null>;
 }
 
-export function HomeAboutTab({ config, images, uploading, onChange, onUpload }: HomeAboutTabProps) {
+export function HomeAboutTab({
+  config,
+  images,
+  videos,
+  uploading,
+  onChange,
+  onUpload,
+  onUploadVideo,
+}: HomeAboutTabProps) {
   const about = config.about ?? { headline: "", story: "", highlights: [] };
 
   function setAbout(patch: Partial<NonNullable<SiteConfig["about"]>>) {
@@ -27,6 +37,14 @@ export function HomeAboutTab({ config, images, uploading, onChange, onUpload }: 
     if (!file) return;
     const src = await onUpload(file);
     if (src) onChange({ ...config, assets: { ...config.assets, [key]: src } });
+  }
+
+  async function handleVideoUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const src = await onUploadVideo(file);
+    if (src) onChange({ ...config, assets: { ...config.assets, heroVideo: src } });
   }
 
   const descLen = config.description.length;
@@ -127,6 +145,44 @@ export function HomeAboutTab({ config, images, uploading, onChange, onUpload }: 
             onSelect={(src) => onChange({ ...config, assets: { ...config.assets, atelierImage: src } })}
             onFile={(e) => void handleAssetUpload(e, "atelierImage")}
           />
+        </div>
+
+        <div className="mt-6 border-t pt-5" style={{ borderColor: "color-mix(in srgb, var(--color-ink-body) 12%, transparent)" }}>
+          <label htmlFor="hero-video" className={labelClass} style={{ color: "var(--color-ink-body)" }}>
+            Shop Tour Video (Hero Slot · MP4 or WebM, max 20 MB)
+          </label>
+          <div className="mt-2.5 flex flex-wrap items-center gap-3">
+            <select
+              id="hero-video"
+              value={config.assets.heroVideo ?? ""}
+              onChange={(e) =>
+                onChange({ ...config, assets: { ...config.assets, heroVideo: e.target.value || undefined } })
+              }
+              className="min-h-[44px] min-w-[240px] flex-1 rounded-lg border px-3 text-sm"
+              style={inputStyle}
+            >
+              <option value="">No video (show Shop Tour placeholder)</option>
+              {Array.from(new Set([...(config.assets.heroVideo ? [config.assets.heroVideo] : []), ...videos])).map(
+                (src) => (
+                  <option key={src} value={src}>{src}</option>
+                )
+              )}
+            </select>
+            <label className={secondaryBtnClass} style={{ ...cardStyle, color: "var(--color-primary)", cursor: "pointer" }}>
+              <Video className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{uploading ? "Uploading..." : "Upload Video"}</span>
+              <input
+                type="file"
+                accept="video/mp4,video/webm"
+                disabled={uploading}
+                onChange={(e) => void handleVideoUpload(e)}
+                className="sr-only"
+              />
+            </label>
+          </div>
+          <p className="mt-1.5 text-xs" style={{ color: "var(--color-ink-body)" }}>
+            Tip: Hero Image above is used as the video poster frame while loading.
+          </p>
         </div>
       </section>
 

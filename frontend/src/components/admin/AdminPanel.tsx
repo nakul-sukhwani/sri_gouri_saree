@@ -23,6 +23,7 @@ export function AdminPanel() {
 
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [images, setImages] = useState<string[]>([]);
+  const [videos, setVideos] = useState<string[]>([]);
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -35,9 +36,10 @@ export function AdminPanel() {
       fetch("/api/admin/enquiries", { cache: "no-store" }),
     ]);
     if (cfgRes.ok) {
-      const data = (await cfgRes.json()) as { config: SiteConfig; images: string[] };
+      const data = (await cfgRes.json()) as { config: SiteConfig; images: string[]; videos?: string[] };
       setConfig(data.config);
       setImages(data.images);
+      setVideos(data.videos ?? []);
       setDirty(false);
     }
     if (enqRes.ok) {
@@ -125,6 +127,28 @@ export function AdminPanel() {
       setImages((prev) => Array.from(new Set([data.src!, ...prev])));
       setDirty(true);
       setNotice({ kind: "ok", text: `Uploaded ${file.name}. Click Save Changes to publish locally.` });
+      return data.src;
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function uploadVideo(file: File): Promise<string | null> {
+    setUploading(true);
+    setNotice(null);
+    try {
+      const form = new FormData();
+      form.append("kind", "video");
+      form.append("file", file);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+      const data = (await res.json()) as { ok?: boolean; src?: string; error?: string };
+      if (!res.ok || !data.ok || !data.src) {
+        setNotice({ kind: "err", text: data.error ?? "Video upload failed." });
+        return null;
+      }
+      setVideos((prev) => Array.from(new Set([data.src!, ...prev])));
+      setDirty(true);
+      setNotice({ kind: "ok", text: `Uploaded ${file.name}. Click Save Changes to display it on the homepage.` });
       return data.src;
     } finally {
       setUploading(false);
@@ -301,9 +325,11 @@ export function AdminPanel() {
           <HomeAboutTab
             config={config}
             images={images}
+            videos={videos}
             uploading={uploading}
             onChange={updateConfig}
             onUpload={uploadPhoto}
+            onUploadVideo={uploadVideo}
           />
         )}
         {config && tab === "midpage" && (

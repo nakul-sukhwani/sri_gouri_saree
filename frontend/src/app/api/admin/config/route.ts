@@ -1,5 +1,5 @@
 import { getServerConfig } from "@locallift/backend";
-import { listPublicImages, writeClientConfig } from "@locallift/backend/admin";
+import { listPublicImages, listPublicVideos, writeClientConfig } from "@locallift/backend/admin";
 import { ZodError } from "zod";
 import { adminJson, requireAdmin } from "@/lib/admin-auth";
 
@@ -11,7 +11,8 @@ export async function GET(request: Request) {
 
   const config = getServerConfig();
   const images = listPublicImages();
-  return adminJson({ ok: true, config, images });
+  const videos = listPublicVideos();
+  return adminJson({ ok: true, config, images, videos });
 }
 
 export async function PUT(request: Request) {

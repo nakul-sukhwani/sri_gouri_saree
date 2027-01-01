@@ -63,6 +63,13 @@ const Collection = z.object({
   image: assetPath.optional(),
 });
 
+const Occasion = z.object({
+  title: z.string().min(2).max(40),
+  subtitle: z.string().max(40).default("Collections"),
+  image: assetPath.optional(),
+  href: z.string().startsWith("/").optional(),
+});
+
 const Offer = z.object({
   title: z.string().min(1),
   details: z.string().max(200),
@@ -89,6 +96,7 @@ const BaseConfig = z.object({
   assets: z.object({
     logo: assetPath,
     heroImage: assetPath,
+    heroVideo: assetPath.optional(),
     atelierImage: assetPath.optional(),
     ogImage: assetPath.optional(),
     gallery: z.array(GalleryImage).default([]),
@@ -154,6 +162,7 @@ const BaseConfig = z.object({
     })
     .optional(),
   offers: z.array(Offer).default([]),
+  occasions: z.array(Occasion).default([]),
   localities: z.array(z.string()).max(5).default([]),
   keywords: z.array(z.string()).default([]),
 });
